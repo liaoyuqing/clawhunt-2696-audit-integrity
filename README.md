@@ -43,7 +43,7 @@ python -m pytest -q            # SQLite, ~2 s
 PostgreSQL 16 (the deployment target):
 
 ```bash
-export AUDIT_TEST_DSN='postgresql+psycopg://postgres:<password>@<host>:<port>/<database>'
+export AUDIT_TEST_DSN="postgresql+psycopg://${PGUSER}:${PGPASSWORD}@${PGHOST}:${PGPORT}/${PGDATABASE}"
 python -m pytest -q            # PostgreSQL, ~90 s
 ```
 
@@ -54,8 +54,8 @@ leave anything behind.
 Expected tail of a healthy run:
 
 ```
-35 passed, 1 skipped in 1.34s            # SQLite
-36 passed in 80.75s                      # PostgreSQL 16 (82.5 s wall clock)
+35 passed, 1 skipped in 1.50s            # SQLite
+36 passed in 74.59s                      # PostgreSQL 16 (76.5 s wall clock)
 ```
 
 The single skip on SQLite is `test_truncate_is_refused`: `TRUNCATE` is a
@@ -111,8 +111,8 @@ file is typed by hand.
 
 Both jobs run well inside the 3-minute acceptance budget: the SQLite job is a
 few seconds of tests on top of the pip install, and the PostgreSQL job adds
-container start-up to an ~85 s suite. Locally the whole PostgreSQL run measured
-82.5 s wall clock by `scripts/run_evidence.py` (80.75 s reported by pytest for
+container start-up to an ~80 s suite. Locally the whole PostgreSQL run measured
+76.5 s wall clock by `scripts/run_evidence.py` (74.59 s reported by pytest for
 the tests alone).
 
 Local equivalent, no GitHub needed:

@@ -3,7 +3,7 @@ AC1 | scenarios defined | >= 7 | 9 | tests/test_01_update_rejected.py, tests/tes
 AC1 | tests passed (postgres) | all | 36 | logs/pytest-postgres.txt
 AC1 | tests failed (postgres) | 0 | 0 | logs/pytest-postgres.txt
 AC1 | pytest exit code (postgres) | 0 | 0 | logs/pytest-postgres.txt
-AC2 | wall clock, whole suite (postgres) | <= 180 s | 82.5 s | logs/pytest-postgres.txt
+AC2 | wall clock, whole suite (postgres) | <= 180 s | 76.5 s | logs/pytest-postgres.txt
 AC3 | fixture data source | synthetic only | constant fixtures, @example.test actors | tests/conftest.py, tests/test_*.py
 env | python | 3.11+ | 3.11.9 | this log
 env | platform | any | Windows 10 | this log

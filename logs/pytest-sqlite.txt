@@ -40,4 +40,4 @@ tests/test_09_negative_controls.py::test_control_verifier_reports_every_broken_p
 
 =========================== short test summary info ===========================
 SKIPPED [1] tests\test_02_delete_rejected.py:55: TRUNCATE is a PostgreSQL-only verb
-======================== 35 passed, 1 skipped in 1.34s ========================
+======================== 35 passed, 1 skipped in 1.50s ========================

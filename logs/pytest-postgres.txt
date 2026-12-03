@@ -38,4 +38,4 @@ tests/test_09_negative_controls.py::test_control_delete_succeeds_once_the_guard_
 tests/test_09_negative_controls.py::test_control_a_fully_rehashed_chain_passes_the_verifier PASSED [ 97%]
 tests/test_09_negative_controls.py::test_control_verifier_reports_every_broken_position PASSED [100%]
 
-======================== 36 passed in 80.75s (0:01:20) ========================
+======================== 36 passed in 74.59s (0:01:14) ========================

@@ -1,0 +1,43 @@
+============================= test session starts =============================
+collecting ... collected 36 items
+
+tests/test_01_update_rejected.py::test_update_of_payload_is_refused PASSED [  2%]
+tests/test_01_update_rejected.py::test_update_of_actor_and_timestamp_is_refused PASSED [  5%]
+tests/test_01_update_rejected.py::test_soft_delete_via_deleted_at_is_refused PASSED [  8%]
+tests/test_01_update_rejected.py::test_chain_is_unchanged_after_the_rejected_writes PASSED [ 11%]
+tests/test_02_delete_rejected.py::test_delete_by_id_is_refused PASSED    [ 13%]
+tests/test_02_delete_rejected.py::test_bulk_delete_of_a_tenant_is_refused PASSED [ 16%]
+tests/test_02_delete_rejected.py::test_all_five_records_survive_and_verify PASSED [ 19%]
+tests/test_02_delete_rejected.py::test_truncate_is_refused SKIPPED (...) [ 22%]
+tests/test_03_bypass_update_detected.py::test_direct_row_rewrite_breaks_the_record_digest PASSED [ 25%]
+tests/test_03_bypass_update_detected.py::test_rewrite_is_localised_to_the_edited_record PASSED [ 27%]
+tests/test_03_bypass_update_detected.py::test_verifier_recomputes_and_reports_the_expected_digest PASSED [ 30%]
+tests/test_03_bypass_update_detected.py::test_guards_are_back_after_the_drill PASSED [ 33%]
+tests/test_04_forged_insert_detected.py::test_tail_guard_refuses_an_append_with_a_wrong_prev_hash PASSED [ 36%]
+tests/test_04_forged_insert_detected.py::test_tail_guard_refuses_a_skipped_sequence_number PASSED [ 38%]
+tests/test_04_forged_insert_detected.py::test_forged_record_inserted_with_guards_off_breaks_the_chain PASSED [ 41%]
+tests/test_04_forged_insert_detected.py::test_forged_record_with_recomputed_digest_is_still_detected PASSED [ 44%]
+tests/test_05_deleted_middle_detected.py::test_deleting_a_middle_record_reports_a_broken_link PASSED [ 47%]
+tests/test_05_deleted_middle_detected.py::test_the_gap_is_reported_at_the_first_missing_position PASSED [ 50%]
+tests/test_05_deleted_middle_detected.py::test_deleting_the_head_leaves_a_verifiable_but_short_chain PASSED [ 52%]
+tests/test_05_deleted_middle_detected.py::test_truncating_the_tail_is_reported_as_a_short_chain PASSED [ 55%]
+tests/test_06_archive_tamper.py::test_pristine_archive_verifies PASSED   [ 58%]
+tests/test_06_archive_tamper.py::test_edited_segment_is_detected PASSED  [ 61%]
+tests/test_06_archive_tamper.py::test_missing_segment_is_detected PASSED [ 63%]
+tests/test_06_archive_tamper.py::test_edited_segment_also_breaks_the_link_to_the_next_one PASSED [ 66%]
+tests/test_07_export_watermark.py::test_export_contains_the_watermark_on_every_line PASSED [ 69%]
+tests/test_07_export_watermark.py::test_manifest_records_the_body_digest_and_record_count PASSED [ 72%]
+tests/test_07_export_watermark.py::test_stripped_watermark_is_reported PASSED [ 75%]
+tests/test_07_export_watermark.py::test_edited_export_with_the_watermark_kept_still_fails_the_digest PASSED [ 77%]
+tests/test_08_cross_tenant_isolation.py::test_two_tenants_keep_independent_chains PASSED [ 80%]
+tests/test_08_cross_tenant_isolation.py::test_an_empty_tenant_is_reported_not_silently_passed PASSED [ 83%]
+tests/test_08_cross_tenant_isolation.py::test_tampering_one_tenant_does_not_corrupt_the_other PASSED [ 86%]
+tests/test_08_cross_tenant_isolation.py::test_forgery_cannot_hide_by_claiming_another_org PASSED [ 88%]
+tests/test_09_negative_controls.py::test_control_update_succeeds_once_the_guard_is_removed PASSED [ 91%]
+tests/test_09_negative_controls.py::test_control_delete_succeeds_once_the_guard_is_removed PASSED [ 94%]
+tests/test_09_negative_controls.py::test_control_a_fully_rehashed_chain_passes_the_verifier PASSED [ 97%]
+tests/test_09_negative_controls.py::test_control_verifier_reports_every_broken_position PASSED [100%]
+
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_02_delete_rejected.py:55: TRUNCATE is a PostgreSQL-only verb
+======================== 35 passed, 1 skipped in 1.34s ========================

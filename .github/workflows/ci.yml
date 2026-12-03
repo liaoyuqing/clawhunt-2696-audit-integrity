@@ -1,0 +1,79 @@
+name: audit-integrity
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: pytest (sqlite, python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install
+        run: pip install -r requirements-dev.txt
+      - name: Run the integrity suite
+        run: |
+          set -o pipefail
+          python scripts/run_evidence.py --backend sqlite
+      - name: Upload the raw pytest log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pytest-log-py${{ matrix.python-version }}
+          path: |
+            logs/
+            docs/checks/
+          if-no-files-found: error
+
+  test-postgres:
+    name: pytest (postgresql 16)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: ci-not-a-secret
+          POSTGRES_DB: audit_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d audit_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      AUDIT_TEST_DSN: postgresql+psycopg://postgres:ci-not-a-secret@postgres:5432/audit_ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install
+        run: pip install -r requirements-dev.txt
+      - name: Run the integrity suite on PostgreSQL 16
+        run: |
+          set -o pipefail
+          python scripts/run_evidence.py --backend postgres
+      - name: Upload the raw pytest log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pytest-log-postgres
+          path: |
+            logs/
+            docs/checks/
+          if-no-files-found: error
